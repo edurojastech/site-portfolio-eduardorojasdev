@@ -1,14 +1,12 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Instagram, Film, Sparkles, Palette, Check, MessageCircle } from "lucide-react";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import MediaGallery from "@/components/social-media/MediaGallery";
 import InstagramContentGallery from "@/components/social-media/InstagramContentGallery";
-import { socialClients, socialPublications, socialCategories, filterPublications, eduardoInstagramContent, SOCIAL_WHATSAPP, type SocialCategory, type SocialClient } from "@/data/social-media";
+import { socialClients, socialPublications, instagramContentFor, SOCIAL_WHATSAPP, type SocialClient } from "@/data/social-media";
 import avatar from "@/assets/eduardo-avatar.webp";
 import smallAvatar from "@/assets/optimized/eduardo-avatar-256.webp.asset.json";
 import { socialAssetUrl } from "@/lib/social-media-assets";
@@ -37,7 +35,6 @@ function ClientIdentity({ client }: { client: SocialClient }) {
 }
 
 const SocialMedia = () => {
-  const [category, setCategory] = useState<SocialCategory>("Todos");
   const instagram = socialClients.filter((client) => client.platform === "Instagram");
   const tiktok = socialClients.filter((client) => client.platform === "TikTok");
   const aiMedia = socialPublications.filter((item) => item.ai && item.category === "Reels");
@@ -64,19 +61,12 @@ const SocialMedia = () => {
           <span className="text-primary font-mono-code text-xs">01 / INSTAGRAM</span>
           <h2 id="brands-title" className="text-3xl sm:text-4xl font-bold mt-3 max-w-2xl">Marcas que fazem parte do meu trabalho</h2>
           <p className="text-muted-foreground mt-4 max-w-2xl">Diferentes segmentos, a mesma atenção à identidade de cada marca. Uma seleção de publicações e capas originais dos perfis que administro.</p>
-          <ToggleGroup type="single" value={category} onValueChange={(value) => { if (socialCategories.includes(value as SocialCategory)) setCategory(value as SocialCategory); }} className="justify-start flex-wrap gap-2 mt-7 mb-12" aria-label="Filtrar publicações por formato">
-            {socialCategories.map((item) => <ToggleGroupItem key={item} value={item} className="border border-border rounded-md px-4 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">{item}</ToggleGroupItem>)}
-          </ToggleGroup>
           <div className="space-y-16">
             {instagram.map((client, index) => <article key={client.id} className="border-t border-border pt-8">
               <div className="flex flex-col sm:flex-row justify-between gap-5 items-start mb-5"><ClientIdentity client={client} /><Button variant="outline" asChild><a href={client.profileUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visitar Instagram de ${client.name}`}><Instagram /> Instagram <ArrowUpRight /></a></Button></div>
               <div className="grid md:grid-cols-[1fr_2fr] gap-4 mb-6"><p className="text-sm font-medium"><span className="text-primary font-mono-code mr-3">0{index + 1}</span>{client.segment}</p><p className="text-sm text-muted-foreground leading-relaxed">{client.description}</p></div>
               <div className="flex flex-wrap gap-2 mb-6">{client.formats.map((format) => <span key={format} className="text-xs bg-secondary text-muted-foreground px-3 py-1 rounded-md">{format}</span>)}</div>
-              {client.id === "eduardo-instagram" ? (
-                <InstagramContentGallery items={eduardoInstagramContent} />
-              ) : (
-                <MediaGallery items={filterPublications(socialPublications, category, client.id)} emptyLabel={category === "Stories" ? "Stories originais ainda não disponíveis" : "Nenhuma publicação neste formato"} />
-              )}
+              <InstagramContentGallery items={instagramContentFor(client.id)} label={client.name} />
             </article>)}
           </div>
         </section>

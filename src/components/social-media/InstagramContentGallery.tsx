@@ -11,9 +11,10 @@ import { socialAssetUrl } from "@/lib/social-media-assets";
 
 interface InstagramContentGalleryProps {
   items: InstagramPortfolioItem[];
+  label?: string;
 }
 
-export default function InstagramContentGallery({ items }: InstagramContentGalleryProps) {
+export default function InstagramContentGallery({ items, label = "Eduardo Rojas Tech" }: InstagramContentGalleryProps) {
   const [type, setType] = useState<InstagramContentType>("post");
   const reduceMotion = useReducedMotion();
   const visibleItems = filterInstagramContent(items, type);
@@ -28,7 +29,7 @@ export default function InstagramContentGallery({ items }: InstagramContentGalle
           if (value === "post" || value === "reel") setType(value);
         }}
         className="mb-6 inline-flex w-fit justify-start gap-1 rounded-lg border border-border bg-secondary/60 p-1"
-        aria-label="Alternar entre Posts e Reels de Eduardo Rojas Tech"
+        aria-label={`Alternar entre Posts e Reels de ${label}`}
       >
         <ToggleGroupItem
           value="post"

@@ -492,16 +492,26 @@ export interface InstagramPortfolioItem {
   title?: string;
 }
 
+// Canonical Instagram links (/p/ID/ or /reel/ID/) open reliably on web and in the app.
+export function canonicalInstagramUrl(url: string) {
+  const match = url.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/);
+  return match ? `https://www.instagram.com/${match[1]}/${match[2]}/` : url;
+}
+
 // Static posts and carousels share the Posts view; Reels keep their own view.
-export const eduardoInstagramContent: InstagramPortfolioItem[] = socialPublications
-  .filter((item) => item.clientId === "eduardo-instagram" && ["Posts", "Carrosséis", "Reels"].includes(item.category))
-  .map((item) => ({
-    id: item.id,
-    type: item.category === "Reels" ? "reel" : "post",
-    image: item.thumbnail,
-    instagramUrl: item.originalUrl!,
-    title: item.description,
-  }));
+export function instagramContentFor(clientId: string): InstagramPortfolioItem[] {
+  return socialPublications
+    .filter((item) => item.clientId === clientId && item.platform === "Instagram" && item.originalUrl && ["Posts", "Carrosséis", "Reels"].includes(item.category))
+    .map((item) => ({
+      id: item.id,
+      type: item.category === "Reels" ? "reel" : "post",
+      image: item.thumbnail,
+      instagramUrl: canonicalInstagramUrl(item.originalUrl!),
+      title: item.description,
+    }));
+}
+
+export const eduardoInstagramContent = instagramContentFor("eduardo-instagram");
 
 export function filterInstagramContent(items: InstagramPortfolioItem[], type: InstagramContentType) {
   return items.filter((item) => item.type === type);

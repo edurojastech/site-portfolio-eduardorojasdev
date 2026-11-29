@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterPublications, filterInstagramContent, hasPlayableVideo, compatibleEmbedUrl, eduardoInstagramContent, socialClients, socialPublications, SOCIAL_WHATSAPP } from "@/data/social-media";
+import { filterPublications, filterInstagramContent, hasPlayableVideo, compatibleEmbedUrl, eduardoInstagramContent, socialClients, socialPublications, SOCIAL_WHATSAPP , canonicalInstagramUrl } from "@/data/social-media";
 
 describe("Social Media portfolio rules", () => {
   it("preserves the four Instagram brands and two TikTok profiles supplied by Eduardo", () => {
@@ -18,8 +18,8 @@ describe("Social Media portfolio rules", () => {
     for (const item of eduardoInstagramContent) {
       const original = socialPublications.find((publication) => publication.id === item.id);
       expect(item.image).toBe(original?.thumbnail);
-      expect(item.instagramUrl).toBe(original?.originalUrl);
-      expect(item.instagramUrl).toMatch(/^https:\/\/www\.instagram\.com\/eduardorojastech\/(p|reel)\//);
+      expect(item.instagramUrl).toBe(canonicalInstagramUrl(original!.originalUrl!));
+      expect(item.instagramUrl).toMatch(/^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+\/$/);
     }
   });
   it("never invents Stories when original Stories are unavailable", () => {
@@ -48,5 +48,11 @@ describe("Social Media portfolio rules", () => {
       expect(entry.originalUrl).toMatch(/^https:\/\/www\.(instagram|tiktok)\.com\//);
       expect(entry.thumbnail).toContain("/__l5e/assets-v1/");
     }
+  });
+});
+describe("instagram canonical links", () => {
+  it("removes the username so reels open directly", () => {
+    expect(canonicalInstagramUrl("https://www.instagram.com/eduardorojastech/reel/DfHoSfjP6s3/")).toBe("https://www.instagram.com/reel/DfHoSfjP6s3/");
+    expect(canonicalInstagramUrl("https://www.instagram.com/asfpremoldados/p/DZUrFQMjT9Y/")).toBe("https://www.instagram.com/p/DZUrFQMjT9Y/");
   });
 });
