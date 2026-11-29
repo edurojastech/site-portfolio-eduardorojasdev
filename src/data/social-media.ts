@@ -482,6 +482,31 @@ export const socialPublications: SocialPublication[] = [
 }
 ];
 
+export type InstagramContentType = "post" | "reel";
+
+export interface InstagramPortfolioItem {
+  id: string;
+  type: InstagramContentType;
+  image: string;
+  instagramUrl: string;
+  title?: string;
+}
+
+// Static posts and carousels share the Posts view; Reels keep their own view.
+export const eduardoInstagramContent: InstagramPortfolioItem[] = socialPublications
+  .filter((item) => item.clientId === "eduardo-instagram" && ["Posts", "Carrosséis", "Reels"].includes(item.category))
+  .map((item) => ({
+    id: item.id,
+    type: item.category === "Reels" ? "reel" : "post",
+    image: item.thumbnail,
+    instagramUrl: item.originalUrl!,
+    title: item.description,
+  }));
+
+export function filterInstagramContent(items: InstagramPortfolioItem[], type: InstagramContentType) {
+  return items.filter((item) => item.type === type);
+}
+
 export function filterPublications(items: SocialPublication[], category: SocialCategory, clientId?: string) {
   return items.filter((item) => (!clientId || item.clientId === clientId) && (category === "Todos" || item.category === category));
 }

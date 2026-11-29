@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterPublications, hasPlayableVideo, compatibleEmbedUrl, socialClients, socialPublications, SOCIAL_WHATSAPP } from "@/data/social-media";
+import { filterPublications, filterInstagramContent, hasPlayableVideo, compatibleEmbedUrl, eduardoInstagramContent, socialClients, socialPublications, SOCIAL_WHATSAPP } from "@/data/social-media";
 
 describe("Social Media portfolio rules", () => {
   it("preserves the four Instagram brands and two TikTok profiles supplied by Eduardo", () => {
@@ -10,6 +10,17 @@ describe("Social Media portfolio rules", () => {
     const result = filterPublications(socialPublications, "Carrosséis", "asf");
     expect(result.map((p) => p.id)).toEqual(["asf-1", "asf-3", "asf-5"]);
     expect(filterPublications(socialPublications, "Todos", "asf")).toHaveLength(6);
+  });
+  it("classifies all six verified Eduardo publications as five Posts and one Reel", () => {
+    expect(eduardoInstagramContent).toHaveLength(6);
+    expect(filterInstagramContent(eduardoInstagramContent, "post").map((item) => item.id)).toEqual(["eduardo-1", "eduardo-2", "eduardo-3", "eduardo-4", "eduardo-5"]);
+    expect(filterInstagramContent(eduardoInstagramContent, "reel").map((item) => item.id)).toEqual(["eduardo-6"]);
+    for (const item of eduardoInstagramContent) {
+      const original = socialPublications.find((publication) => publication.id === item.id);
+      expect(item.image).toBe(original?.thumbnail);
+      expect(item.instagramUrl).toBe(original?.originalUrl);
+      expect(item.instagramUrl).toMatch(/^https:\/\/www\.instagram\.com\/eduardorojastech\/(p|reel)\//);
+    }
   });
   it("never invents Stories when original Stories are unavailable", () => {
     expect(filterPublications(socialPublications, "Stories")).toEqual([]);

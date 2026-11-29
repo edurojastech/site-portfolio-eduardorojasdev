@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import MediaGallery from "@/components/social-media/MediaGallery";
-import { socialClients, socialPublications, socialCategories, filterPublications, SOCIAL_WHATSAPP, type SocialCategory, type SocialClient } from "@/data/social-media";
+import InstagramContentGallery from "@/components/social-media/InstagramContentGallery";
+import { socialClients, socialPublications, socialCategories, filterPublications, eduardoInstagramContent, SOCIAL_WHATSAPP, type SocialCategory, type SocialClient } from "@/data/social-media";
 import avatar from "@/assets/eduardo-avatar.webp";
 import smallAvatar from "@/assets/optimized/eduardo-avatar-256.webp.asset.json";
 import { socialAssetUrl } from "@/lib/social-media-assets";
@@ -71,7 +72,11 @@ const SocialMedia = () => {
               <div className="flex flex-col sm:flex-row justify-between gap-5 items-start mb-5"><ClientIdentity client={client} /><Button variant="outline" asChild><a href={client.profileUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visitar Instagram de ${client.name}`}><Instagram /> Instagram <ArrowUpRight /></a></Button></div>
               <div className="grid md:grid-cols-[1fr_2fr] gap-4 mb-6"><p className="text-sm font-medium"><span className="text-primary font-mono-code mr-3">0{index + 1}</span>{client.segment}</p><p className="text-sm text-muted-foreground leading-relaxed">{client.description}</p></div>
               <div className="flex flex-wrap gap-2 mb-6">{client.formats.map((format) => <span key={format} className="text-xs bg-secondary text-muted-foreground px-3 py-1 rounded-md">{format}</span>)}</div>
-              <MediaGallery items={filterPublications(socialPublications, category, client.id)} emptyLabel={category === "Stories" ? "Stories originais ainda não disponíveis" : "Nenhuma publicação neste formato"} />
+              {client.id === "eduardo-instagram" ? (
+                <InstagramContentGallery items={eduardoInstagramContent} />
+              ) : (
+                <MediaGallery items={filterPublications(socialPublications, category, client.id)} emptyLabel={category === "Stories" ? "Stories originais ainda não disponíveis" : "Nenhuma publicação neste formato"} />
+              )}
             </article>)}
           </div>
         </section>
