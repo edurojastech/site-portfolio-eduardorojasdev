@@ -9,6 +9,7 @@
 - [x] Verify project ordering, images and grid/carousel views; 19 tests passed, desktop/mobile checked and build OK.
 
 # Social Media
+- [ ] Add a Posts/Reels switch only to Eduardo Rojas Tech's Instagram gallery; reuse six verified publications, open original links directly, use 4:5 and 9:16 grids, and verify desktop/mobile behavior.
 - [x] Add supplied orbital symbols subtly to home and curriculum sharing thumbnails only; Projects and Social Media unchanged, dimensions and 13 SEO tests verified.
 - [x] Replace striped sharing image with clean brand artwork and distinct thumbnails for home, projects, curriculum and Social Media; verified route-specific OG/Twitter images, JPEG delivery and 27 passing tests. Live shares require deployment.
 - [x] Expand only /social-media with the four Instagram brands, two TikTok profiles, AI production, formats, process, services and WhatsApp contact.
