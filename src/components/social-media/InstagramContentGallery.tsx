@@ -12,12 +12,16 @@ import { socialAssetUrl } from "@/lib/social-media-assets";
 interface InstagramContentGalleryProps {
   items: InstagramPortfolioItem[];
   label?: string;
+  profileUrl?: string;
 }
 
-export default function InstagramContentGallery({ items, label = "Eduardo Rojas Tech" }: InstagramContentGalleryProps) {
+// Two rows on desktop (3 columns); the rest lives on Instagram via "Ver mais".
+export const GALLERY_LIMIT = 6;
+
+export default function InstagramContentGallery({ items, label = "Eduardo Rojas Tech", profileUrl }: InstagramContentGalleryProps) {
   const [type, setType] = useState<InstagramContentType>("post");
   const reduceMotion = useReducedMotion();
-  const visibleItems = filterInstagramContent(items, type);
+  const visibleItems = filterInstagramContent(items, type).slice(0, GALLERY_LIMIT);
   const isReel = type === "reel";
 
   return (
@@ -97,6 +101,20 @@ export default function InstagramContentGallery({ items, label = "Eduardo Rojas 
           ))}
         </motion.div>
       </AnimatePresence>
+
+      {profileUrl && (
+        <div className="mt-6 flex justify-center">
+          <a
+            href={isReel ? `${profileUrl}reels/` : profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-primary/60 px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Ver mais no Instagram
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
+      )}
     </div>
   );
 }

@@ -4,11 +4,11 @@ import InstagramContentGallery from "@/components/social-media/InstagramContentG
 import { eduardoInstagramContent } from "@/data/social-media";
 
 describe("galeria de Instagram de Eduardo Rojas Tech", () => {
-  it("mostra nove posts e carrosséis com links reais, sem player", () => {
+  it("mostra até seis posts e carrosséis com links reais, sem player", () => {
     const { container } = render(<InstagramContentGallery items={eduardoInstagramContent} />);
     const links = screen.getAllByRole("link", { name: /Abrir post no Instagram:/ });
 
-    expect(links).toHaveLength(9);
+    expect(links).toHaveLength(6);
     expect(links[0]).toHaveAttribute("href", "https://www.instagram.com/p/DfVVmmcFo0t/");
     expect(links[0]).toHaveAttribute("target", "_blank");
     expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");

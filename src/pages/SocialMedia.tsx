@@ -66,7 +66,7 @@ const SocialMedia = () => {
               <div className="flex flex-col sm:flex-row justify-between gap-5 items-start mb-5"><ClientIdentity client={client} /><Button variant="outline" asChild><a href={client.profileUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visitar Instagram de ${client.name}`}><Instagram /> Instagram <ArrowUpRight /></a></Button></div>
               <div className="grid md:grid-cols-[1fr_2fr] gap-4 mb-6"><p className="text-sm font-medium"><span className="text-primary font-mono-code mr-3">0{index + 1}</span>{client.segment}</p><p className="text-sm text-muted-foreground leading-relaxed">{client.description}</p></div>
               <div className="flex flex-wrap gap-2 mb-6">{client.formats.map((format) => <span key={format} className="text-xs bg-secondary text-muted-foreground px-3 py-1 rounded-md">{format}</span>)}</div>
-              <InstagramContentGallery items={instagramContentFor(client.id)} label={client.name} />
+              <InstagramContentGallery items={instagramContentFor(client.id)} label={client.name} profileUrl={client.profileUrl} />
             </article>)}
           </div>
         </section>
