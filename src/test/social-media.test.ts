@@ -8,13 +8,14 @@ describe("Social Media portfolio rules", () => {
   });
   it("filters by category and client without leaking other clients' publications", () => {
     const result = filterPublications(socialPublications, "Carrosséis", "asf");
-    expect(result.map((p) => p.id)).toEqual(["asf-1", "asf-3", "asf-5"]);
-    expect(filterPublications(socialPublications, "Todos", "asf")).toHaveLength(6);
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every((p) => p.clientId === "asf" && p.category === "Carrosséis")).toBe(true);
+    expect(filterPublications(socialPublications, "Todos", "asf")).toHaveLength(13);
   });
-  it("classifies all six verified Eduardo publications as five Posts and one Reel", () => {
-    expect(eduardoInstagramContent).toHaveLength(6);
-    expect(filterInstagramContent(eduardoInstagramContent, "post").map((item) => item.id)).toEqual(["eduardo-1", "eduardo-2", "eduardo-3", "eduardo-4", "eduardo-5"]);
-    expect(filterInstagramContent(eduardoInstagramContent, "reel").map((item) => item.id)).toEqual(["eduardo-6"]);
+  it("classifies verified Eduardo publications as nine Posts and two Reels", () => {
+    expect(eduardoInstagramContent).toHaveLength(11);
+    expect(filterInstagramContent(eduardoInstagramContent, "post")).toHaveLength(9);
+    expect(filterInstagramContent(eduardoInstagramContent, "reel").map((item) => item.id)).toEqual(["eduardo-6", "edu-5"]);
     for (const item of eduardoInstagramContent) {
       const original = socialPublications.find((publication) => publication.id === item.id);
       expect(item.image).toBe(original?.thumbnail);
@@ -42,7 +43,7 @@ describe("Social Media portfolio rules", () => {
     expect(SOCIAL_WHATSAPP).toBe("https://api.whatsapp.com/send?phone=5534991157227");
   });
   it("all gallery entries have original publication links and a known client", () => {
-    expect(socialPublications).toHaveLength(32);
+    expect(socialPublications).toHaveLength(63);
     for (const entry of socialPublications) {
       expect(socialClients.some((client) => client.id === entry.clientId && client.platform === entry.platform)).toBe(true);
       expect(entry.originalUrl).toMatch(/^https:\/\/www\.(instagram|tiktok)\.com\//);

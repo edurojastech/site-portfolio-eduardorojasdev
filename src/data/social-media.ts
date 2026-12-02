@@ -31,6 +31,37 @@ import media29 from "@/assets/social-media/edu-tiktok-3.webp.asset.json";
 import zuurkenn1 from "@/assets/social-media/zuurkenn-1.webp.asset.json";
 import zuurkenn2 from "@/assets/social-media/zuurkenn-2.webp.asset.json";
 import zuurkennLogo from "@/assets/social-media/zuurkenn-logo.webp.asset.json";
+import zk_1 from "@/assets/social-media/zk-1.webp.asset.json";
+import zk_2 from "@/assets/social-media/zk-2.webp.asset.json";
+import zk_3 from "@/assets/social-media/zk-3.webp.asset.json";
+import zk_4 from "@/assets/social-media/zk-4.webp.asset.json";
+import zk_5 from "@/assets/social-media/zk-5.webp.asset.json";
+import zk_6 from "@/assets/social-media/zk-6.webp.asset.json";
+import zk_7 from "@/assets/social-media/zk-7.webp.asset.json";
+import zk_8 from "@/assets/social-media/zk-8.webp.asset.json";
+import zk_9 from "@/assets/social-media/zk-9.webp.asset.json";
+import edu_1 from "@/assets/social-media/edu-1.webp.asset.json";
+import edu_2 from "@/assets/social-media/edu-2.webp.asset.json";
+import edu_3 from "@/assets/social-media/edu-3.webp.asset.json";
+import edu_4 from "@/assets/social-media/edu-4.webp.asset.json";
+import edu_5 from "@/assets/social-media/edu-5.webp.asset.json";
+import asfn_1 from "@/assets/social-media/asfn-1.webp.asset.json";
+import asfn_2 from "@/assets/social-media/asfn-2.webp.asset.json";
+import asfn_3 from "@/assets/social-media/asfn-3.webp.asset.json";
+import asfn_4 from "@/assets/social-media/asfn-4.webp.asset.json";
+import asfn_5 from "@/assets/social-media/asfn-5.webp.asset.json";
+import asfn_6 from "@/assets/social-media/asfn-6.webp.asset.json";
+import asfn_7 from "@/assets/social-media/asfn-7.webp.asset.json";
+import svn_1 from "@/assets/social-media/svn-1.webp.asset.json";
+import svn_2 from "@/assets/social-media/svn-2.webp.asset.json";
+import svn_3 from "@/assets/social-media/svn-3.webp.asset.json";
+import svn_4 from "@/assets/social-media/svn-4.webp.asset.json";
+import svn_5 from "@/assets/social-media/svn-5.webp.asset.json";
+import udin_1 from "@/assets/social-media/udin-1.webp.asset.json";
+import udin_2 from "@/assets/social-media/udin-2.webp.asset.json";
+import udin_3 from "@/assets/social-media/udin-3.webp.asset.json";
+import udin_4 from "@/assets/social-media/udin-4.webp.asset.json";
+import udin_5 from "@/assets/social-media/udin-5.webp.asset.json";
 import { socialAssetUrl } from "@/lib/social-media-assets";
 import avatar from "@/assets/eduardo-avatar.webp";
 
@@ -479,6 +510,347 @@ export const socialPublications: SocialPublication[] = [
   "ai": false,
   "embedUrl": "https://www.tiktok.com/player/v1/7702917536114953490",
   "thumbnail": media29.url
+},
+{
+  "id": "zk-1",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Reels",
+  "description": "Reel publicado no Instagram em 25/11/2026",
+  "originalUrl": "https://www.instagram.com/reel/DgLK0XnJA8E/",
+  "aspect": "portrait",
+  "ai": false,
+  "thumbnail": zk_1.url
+},
+{
+  "id": "zk-2",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 01/12/2026",
+  "originalUrl": "https://www.instagram.com/p/DgaWGlZpeIL/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_2.url
+},
+{
+  "id": "zk-3",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 27/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgQnTo9ifwe/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_3.url
+},
+{
+  "id": "zk-4",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 25/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgLZOU2JuvK/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_4.url
+},
+{
+  "id": "zk-5",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 25/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgK1n7EJb0X/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_5.url
+},
+{
+  "id": "zk-6",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 20/11/2026",
+  "originalUrl": "https://www.instagram.com/p/Df937r1JBxr/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_6.url
+},
+{
+  "id": "zk-7",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 24/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgIJ_HPjBg9/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_7.url
+},
+{
+  "id": "zk-8",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 23/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgEMsOZMFM3/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_8.url
+},
+{
+  "id": "zk-9",
+  "clientId": "zuurkenn",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 19/11/2026",
+  "originalUrl": "https://www.instagram.com/p/Df65Y6TDKpl/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": zk_9.url
+},
+{
+  "id": "edu-1",
+  "clientId": "eduardo-instagram",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 30/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgXxZ5ZFh4o/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": edu_1.url
+},
+{
+  "id": "edu-2",
+  "clientId": "eduardo-instagram",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 21/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgBcMaMM2D1/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": edu_2.url
+},
+{
+  "id": "edu-3",
+  "clientId": "eduardo-instagram",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 14/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DfuZITWv7gx/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": edu_3.url
+},
+{
+  "id": "edu-4",
+  "clientId": "eduardo-instagram",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 11/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DfmsfzlFkKi/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": edu_4.url
+},
+{
+  "id": "edu-5",
+  "clientId": "eduardo-instagram",
+  "platform": "Instagram",
+  "category": "Reels",
+  "description": "Reel publicado no Instagram em 12/11/2026",
+  "originalUrl": "https://www.instagram.com/reel/DfpAPgvPEaa/",
+  "aspect": "portrait",
+  "ai": false,
+  "thumbnail": edu_5.url
+},
+{
+  "id": "asfn-1",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 01/12/2026",
+  "originalUrl": "https://www.instagram.com/p/DgaKTfHCj4I/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_1.url
+},
+{
+  "id": "asfn-2",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 30/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgXevHzlub0/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_2.url
+},
+{
+  "id": "asfn-3",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 25/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgLwWNUi8AM/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_3.url
+},
+{
+  "id": "asfn-4",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 23/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DgFNZkBCdLk/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_4.url
+},
+{
+  "id": "asfn-5",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 18/11/2026",
+  "originalUrl": "https://www.instagram.com/p/Df5Hcv1lJjU/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_5.url
+},
+{
+  "id": "asfn-6",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 07/10/2026",
+  "originalUrl": "https://www.instagram.com/p/DeFeWXiiUEh/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": asfn_6.url
+},
+{
+  "id": "asfn-7",
+  "clientId": "asf",
+  "platform": "Instagram",
+  "category": "Reels",
+  "description": "Reel publicado no Instagram em 19/10/2026",
+  "originalUrl": "https://www.instagram.com/reel/DesBDgKCKq1/",
+  "aspect": "portrait",
+  "ai": false,
+  "thumbnail": asfn_7.url
+},
+{
+  "id": "svn-1",
+  "clientId": "sitesveloz",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 29/09/2026",
+  "originalUrl": "https://www.instagram.com/p/Dd0AV-HsspR/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": svn_1.url
+},
+{
+  "id": "svn-2",
+  "clientId": "sitesveloz",
+  "platform": "Instagram",
+  "category": "Reels",
+  "description": "Reel publicado no Instagram em 22/09/2026",
+  "originalUrl": "https://www.instagram.com/reel/DdmAB9-PKRA/",
+  "aspect": "portrait",
+  "ai": false,
+  "thumbnail": svn_2.url
+},
+{
+  "id": "svn-3",
+  "clientId": "sitesveloz",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 26/09/2026",
+  "originalUrl": "https://www.instagram.com/p/DdwjJBumzZY/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": svn_3.url
+},
+{
+  "id": "svn-4",
+  "clientId": "sitesveloz",
+  "platform": "Instagram",
+  "category": "Posts",
+  "description": "Post publicado no Instagram em 27/09/2026",
+  "originalUrl": "https://www.instagram.com/p/DdzHLbtzFgx/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": svn_4.url
+},
+{
+  "id": "svn-5",
+  "clientId": "sitesveloz",
+  "platform": "Instagram",
+  "category": "Reels",
+  "description": "Reel publicado no Instagram em 15/09/2026",
+  "originalUrl": "https://www.instagram.com/reel/DdVGQfrs9rc/",
+  "aspect": "portrait",
+  "ai": false,
+  "thumbnail": svn_5.url
+},
+{
+  "id": "udin-1",
+  "clientId": "udiprompts",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 20/11/2026",
+  "originalUrl": "https://www.instagram.com/p/Df-noEFFmYw/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": udin_1.url
+},
+{
+  "id": "udin-2",
+  "clientId": "udiprompts",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 16/11/2026",
+  "originalUrl": "https://www.instagram.com/p/Dfzuc1bldmC/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": udin_2.url
+},
+{
+  "id": "udin-3",
+  "clientId": "udiprompts",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 14/11/2026",
+  "originalUrl": "https://www.instagram.com/p/DfucdBxlZ0b/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": udin_3.url
+},
+{
+  "id": "udin-4",
+  "clientId": "udiprompts",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 15/10/2026",
+  "originalUrl": "https://www.instagram.com/p/DehyrCYlR5t/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": udin_4.url
+},
+{
+  "id": "udin-5",
+  "clientId": "udiprompts",
+  "platform": "Instagram",
+  "category": "Carrosséis",
+  "description": "Carrossel publicado no Instagram em 23/10/2026",
+  "originalUrl": "https://www.instagram.com/p/De1_FB6FSNH/",
+  "aspect": "square",
+  "ai": false,
+  "thumbnail": udin_5.url
 }
 ];
 
