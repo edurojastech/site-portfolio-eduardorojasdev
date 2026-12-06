@@ -47,6 +47,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        love: {
+          cream: "hsl(var(--love-cream))",
+          wine: "hsl(var(--love-wine))",
+          ink: "hsl(var(--love-ink))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -61,6 +66,7 @@ export default {
       fontFamily: {
         sans: ['"Exo 2"', 'sans-serif'],
         "mono-code": ['"JetBrains Mono"', 'monospace'],
+        "love-display": ['"Playfair Display"', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

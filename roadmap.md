@@ -1,3 +1,9 @@
+# Dedicatória para Sabrina
+- [ ] Criar a experiência independente em `/pra-sabrina`, fora do menu e sem o WhatsApp comercial.
+- [ ] Usar todas as 45 fotos reais e o vídeo enviado, com capítulos, galeria ampliada, carrossel, animações acessíveis e textos completos.
+- [ ] Preparar o player persistente e localizar o arquivo `brunomagic-rivers-flow-in-you-bruno-magic-272144.mp3` informado pelo usuário; não substituir por áudio não autorizado.
+- [ ] Configurar metadados privados (`noindex`), testar desktop/mobile e salvar a versão final.
+
 # Performance
 - [x] Sweep first-content loading: remove header delays in Projects/Social Media and shared navigation, size project/profile images and reuse the smaller social avatar. CV/404 already show content immediately; galleries defer video players until opened. Read all home sections, footer, WhatsApp and prerender paths; below-fold animations remain intentional. Browser checked all pages, project carousel and gallery; 39 tests pass. External video playback and a new deployed PageSpeed score remain unverified.
 - [x] Inspect the supplied mobile PageSpeed report: 88, LCP 3.3s, avatar render delay 2.11s and blocking Google Fonts stylesheet.
