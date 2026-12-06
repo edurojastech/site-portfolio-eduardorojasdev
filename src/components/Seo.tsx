@@ -86,7 +86,7 @@ const Seo = () => {
     // robots — só presente quando a rota não deve ser indexada
     const robots = document.head.querySelector('meta[name="robots"]');
     if (seo.noindex) {
-      setMeta('meta[name="robots"]', "name", "robots", "noindex, follow");
+      setMeta('meta[name="robots"]', "name", "robots", `noindex, ${seo.nofollow ? "nofollow" : "follow"}`);
     } else if (robots) {
       robots.remove();
     }

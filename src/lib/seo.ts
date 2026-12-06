@@ -29,9 +29,17 @@ export interface RouteSeo {
   ogType?: string;
   /** Impede indexação (usado no 404). */
   noindex?: boolean;
+  nofollow?: boolean;
 }
 
 export const ROUTES: RouteSeo[] = [
+  {
+    path: "/sabrina",
+    title: "Se ainda existir um nós... | Para Sabrina",
+    description: "Uma dedicatória de Eduardo para Sabrina, com carinho, reconhecimento e esperança.",
+    noindex: true,
+    nofollow: true,
+  },
   {
     path: "/social-media",
     title: "Social Media | Eduardo Rojas Tech",

@@ -4,6 +4,12 @@
 /figoarte/*
   X-Robots-Tag: noindex, nofollow
 
+/sabrina
+  X-Robots-Tag: noindex, nofollow
+
+/sabrina/*
+  X-Robots-Tag: noindex, nofollow
+
 # Assets com hash no nome — imutáveis.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

@@ -12,6 +12,10 @@ const MusicPlayer = ({ src, playSignal }: MusicPlayerProps) => {
   const [volume, setVolume] = useState(0.45);
 
   useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
+
+  useEffect(() => {
     if (!src || playSignal === 0) return;
     void audioRef.current?.play().catch(() => setPlaying(false));
   }, [playSignal, src]);

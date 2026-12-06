@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, type ComponentType } from "react";
 import Index from "./pages/Index";
 import { ThemeProvider } from "@/hooks/use-theme";
@@ -14,9 +14,10 @@ const defaultPages = {
   CV: lazy(() => import("./pages/CV")),
   SocialMedia: lazy(() => import("./pages/SocialMedia")),
   NotFound: lazy(() => import("./pages/NotFound")),
+  Sabrina: lazy(() => import("./pages/PraSabrina")),
 };
 
-export type RoutePages = Record<keyof typeof defaultPages, ComponentType>;
+export type RoutePages = Omit<Record<keyof typeof defaultPages, ComponentType>, "Sabrina"> & { Sabrina?: ComponentType };
 
 /**
  * Árvore da aplicação sem o Router.
@@ -40,14 +41,20 @@ const AppShell = ({ pages = defaultPages }: { pages?: RoutePages }) => (
         <Route path="/projetos" element={<pages.Projects />} />
         <Route path="/cv" element={<pages.CV />} />
         <Route path="/social-media" element={<pages.SocialMedia />} />
+        <Route path="/sabrina" element={pages.Sabrina ? <pages.Sabrina /> : <pages.NotFound />} />
         {/* ADICIONE ROTAS CUSTOMIZADAS ACIMA DA ROTA CATCH-ALL "*"
             e registre-as também em src/lib/seo.ts e public/sitemap.xml */}
         <Route path="*" element={<pages.NotFound />} />
       </Routes>
       </Suspense>
-      <FloatingWhatsApp />
+      <RouteChrome />
     </TooltipProvider>
   </ThemeProvider>
 );
+
+const RouteChrome = () => {
+  const { pathname } = useLocation();
+  return pathname === "/sabrina" ? null : <FloatingWhatsApp />;
+};
 
 export default AppShell;

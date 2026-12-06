@@ -5,6 +5,7 @@ import Projects from "./pages/Projects";
 import CV from "./pages/CV";
 import SocialMedia from "./pages/SocialMedia";
 import NotFound from "./pages/NotFound";
+import PraSabrina from "./pages/PraSabrina";
 import "./index.css";
 
 /**
@@ -14,7 +15,7 @@ import "./index.css";
 export function render(url: string): string {
   return renderToString(
     <StaticRouter location={url}>
-      <AppShell pages={{ Projects, CV, SocialMedia, NotFound }} />
+      <AppShell pages={{ Projects, CV, SocialMedia, NotFound, Sabrina: PraSabrina }} />
     </StaticRouter>,
   );
 }

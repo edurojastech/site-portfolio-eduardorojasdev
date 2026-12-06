@@ -14,9 +14,9 @@ const robots = readFileSync(resolve(__dirname, "../../public/robots.txt"), "utf8
 
 describe("configuração de SEO", () => {
   it("cada página compartilha uma imagem própria que existe no site", () => {
-    const images = ROUTES.map((route) => route.image);
+    const images = ROUTES.filter((route) => !route.noindex).map((route) => route.image);
     expect(new Set(images).size).toBe(4);
-    for (const route of ROUTES) {
+    for (const route of ROUTES.filter((item) => !item.noindex)) {
       expect(route.image?.startsWith(`${SITE_URL}/sharing-`)).toBe(true);
       const path = route.image?.replace(`${SITE_URL}/`, "");
       expect(path).toBeDefined();
@@ -30,14 +30,14 @@ describe("configuração de SEO", () => {
   });
 
   it("registra Social Media exclusivamente na URL solicitada e preserva as rotas existentes", () => {
-    expect(ROUTES.map((route) => route.path).sort()).toEqual(["/", "/cv", "/projetos", "/social-media"]);
+    expect(ROUTES.map((route) => route.path).sort()).toEqual(["/", "/cv", "/projetos", "/sabrina", "/social-media"]);
     expect(canonicalUrl(getRouteSeo("/social-media"))).toBe("https://dev.eduardorojas.com.br/social-media");
     expect(getRouteSeo("/social-media/").path).toBe("/social-media");
     expect(getRouteSeo("/socialmedia")).toBe(NOT_FOUND_SEO);
   });
 
   it("toda rota indexável está no sitemap", () => {
-    for (const route of ROUTES) {
+    for (const route of ROUTES.filter((item) => !item.noindex)) {
       expect(sitemap, `${route.path} ausente do sitemap.xml`).toContain(
         `<loc>${canonicalUrl(route)}</loc>`,
       );
@@ -46,7 +46,7 @@ describe("configuração de SEO", () => {
 
   it("o sitemap não lista URLs além das rotas conhecidas", () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const known = ROUTES.map(canonicalUrl);
+    const known = ROUTES.filter((route) => !route.noindex).map(canonicalUrl);
     expect(locs.sort()).toEqual(known.sort());
   });
 
@@ -96,6 +96,11 @@ describe("configuração de SEO", () => {
   it("o 404 é noindex e fica fora do sitemap", () => {
     expect(NOT_FOUND_SEO.noindex).toBe(true);
     expect(sitemap).not.toContain("/404");
+  });
+
+  it("Sabrina pode ser acessada diretamente, mas não pode ser indexada ou seguir links", () => {
+    expect(getRouteSeo("/sabrina")).toMatchObject({ path: "/sabrina", noindex: true, nofollow: true });
+    expect(sitemap).not.toContain("/sabrina");
   });
 
   it("rotas desconhecidas resolvem para o SEO de 404", () => {

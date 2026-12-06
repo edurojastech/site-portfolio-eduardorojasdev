@@ -70,7 +70,7 @@ const headFor = (route) => {
   if (route.keywords) {
     tags.splice(2, 0, `<meta name="keywords" content="${escape(route.keywords)}" />`);
   }
-  if (route.noindex) tags.push(`<meta name="robots" content="noindex, follow" />`);
+  if (route.noindex) tags.push(`<meta name="robots" content="noindex, ${route.nofollow ? "nofollow" : "follow"}" />`);
   return tags.map((t) => `    ${t}`).join("\n");
 };
 
@@ -95,7 +95,9 @@ const targets = [...ROUTES, { ...NOT_FOUND_SEO, path: "/404", outFile: join(dist
 
 let failures = 0;
 for (const route of targets) {
-  const renderUrl = route.noindex ? "/__not_found__" : route.path;
+  // A rota privada continua sendo uma página real; apenas o documento 404
+  // precisa renderizar a rota catch-all para receber seu HTML correspondente.
+  const renderUrl = route.path === "/404" ? "/__not_found__" : route.path;
   let body;
   try {
     body = render(renderUrl);
