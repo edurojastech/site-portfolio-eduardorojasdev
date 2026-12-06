@@ -54,7 +54,8 @@ const AppShell = ({ pages = defaultPages }: { pages?: RoutePages }) => (
 
 const RouteChrome = () => {
   const { pathname } = useLocation();
-  return pathname === "/sabrina" ? null : <FloatingWhatsApp />;
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  return normalizedPath === "/sabrina" ? null : <FloatingWhatsApp />;
 };
 
 export default AppShell;
