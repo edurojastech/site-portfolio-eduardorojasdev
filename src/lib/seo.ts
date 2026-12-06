@@ -21,6 +21,8 @@ export interface RouteSeo {
   /** Imagem de compartilhamento específica da página. */
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   /** Palavras-chave específicas da rota. */
   keywords?: string;
   /** Caminho canônico. Padrão: o próprio `path`. */
@@ -36,6 +38,10 @@ export const ROUTES: RouteSeo[] = [
   {
     path: "/sabrina",
     title: "Se ainda existir um nós... | Para Sabrina",
+    image: `${SITE_URL}/sharing-pra-sabrina.jpg`,
+    imageAlt: "Eduardo e Sabrina juntos em uma lanchonete com decoração retrô",
+    imageWidth: 1536,
+    imageHeight: 2048,
     description: "Uma dedicatória de Eduardo para Sabrina, com carinho, reconhecimento e esperança.",
     noindex: true,
     nofollow: true,

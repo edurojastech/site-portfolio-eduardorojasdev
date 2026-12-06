@@ -75,7 +75,7 @@ const source = [
   [memory15, 900, 1600, "O seu jeitinho de dizer o quanto se importa."],
   [memory16, 900, 1600, "Uma flor combinando com o seu sorriso."],
   [memory17, 1600, 739, "Momentos com pessoas que fazem parte da história."],
-  [memory18, 960, 1280, "Um sorriso nosso no meio da noite."],
+  [memory18, 960, 1280, "Nossa primeira viagem a Sampa foi inesquecível."],
   [memory19, 900, 1600, "Uma fotografia, um instante sincero."],
   [memory20, 598, 1296, "Um beijo que disse muito."],
   [memory21, 900, 1600, "A serenidade de quem estava presente."],

@@ -56,6 +56,8 @@ const Seo = () => {
       seo.ogType ?? "website",
     );
     setMeta('meta[property="og:image"]', "property", "og:image", seo.image ?? OG_IMAGE);
+    setMeta('meta[property="og:image:width"]', "property", "og:image:width", String(seo.imageWidth ?? 1200));
+    setMeta('meta[property="og:image:height"]', "property", "og:image:height", String(seo.imageHeight ?? 630));
     setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", seo.imageAlt ?? seo.title);
     setMeta('meta[name="twitter:image"]', "name", "twitter:image", seo.image ?? OG_IMAGE);
     setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", seo.imageAlt ?? seo.title);

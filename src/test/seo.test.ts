@@ -103,6 +103,16 @@ describe("configuração de SEO", () => {
     expect(sitemap).not.toContain("/sabrina");
   });
 
+  it("usa a foto enviada como imagem de compartilhamento da página da Sabrina", () => {
+    expect(getRouteSeo("/sabrina")).toMatchObject({
+      image: `${SITE_URL}/sharing-pra-sabrina.jpg`,
+      imageWidth: 1536,
+      imageHeight: 2048,
+    });
+    const image = readFileSync(resolve(__dirname, "../../public/sharing-pra-sabrina.jpg"));
+    expect(image.length).toBeGreaterThan(1_000_000);
+  });
+
   it("rotas desconhecidas resolvem para o SEO de 404", () => {
     expect(getRouteSeo("/nao-existe")).toBe(NOT_FOUND_SEO);
     expect(getRouteSeo("/projetos")).toMatchObject({ path: "/projetos" });
