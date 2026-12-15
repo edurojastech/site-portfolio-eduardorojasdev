@@ -1,4 +1,5 @@
 # Dedicatória para Sabrina
+- [x] Preparar capa de compartilhamento 1200 × 630 com foto real, título e cores da dedicatória; 136 KB, OG/Twitter e noindex verificados no celular/desktop, 48 testes passaram. A nova capa pública aguarda publicação.
 - [x] Criar a experiência independente em `/pra-sabrina`, fora do menu e sem o WhatsApp comercial.
 - [x] Usar todas as 45 fotos reais e o vídeo enviado, com capítulos, galeria ampliada, carrossel, animações acessíveis e textos completos.
 - [x] Preparar o player persistente e localizar o arquivo `brunomagic-rivers-flow-in-you-bruno-magic-272144.mp3` informado pelo usuário; não substituir por áudio não autorizado.

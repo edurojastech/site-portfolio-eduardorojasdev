@@ -104,14 +104,15 @@ describe("configuração de SEO", () => {
     expect(sitemap).not.toContain("/pra-sabrina");
   });
 
-  it("usa a foto enviada como imagem de compartilhamento da página da Sabrina", () => {
+  it("usa uma capa leve e horizontal com a foto enviada para compartilhar a dedicatória", () => {
     expect(getRouteSeo("/pra-sabrina")).toMatchObject({
-      image: `${SITE_URL}/sharing-pra-sabrina.jpg`,
-      imageWidth: 1536,
-      imageHeight: 2048,
+      image: "https://edu-glow-folio.lovable.app/sharing-pra-sabrina-capa.jpg",
+      imageWidth: 1200,
+      imageHeight: 630,
     });
-    const image = readFileSync(resolve(__dirname, "../../public/sharing-pra-sabrina.jpg"));
-    expect(image.length).toBeGreaterThan(1_000_000);
+    const image = readFileSync(resolve(__dirname, "../../public/sharing-pra-sabrina-capa.jpg"));
+    expect(image.length).toBeGreaterThan(1000);
+    expect(image.length).toBeLessThan(300_000);
   });
 
   it("rotas desconhecidas resolvem para o SEO de 404", () => {
