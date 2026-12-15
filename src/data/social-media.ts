@@ -63,7 +63,7 @@ import udin_3 from "@/assets/social-media/udin-3.webp.asset.json";
 import udin_4 from "@/assets/social-media/udin-4.webp.asset.json";
 import udin_5 from "@/assets/social-media/udin-5.webp.asset.json";
 import { socialAssetUrl } from "@/lib/social-media-assets";
-import avatar from "@/assets/eduardo-avatar.webp";
+import avatar from "@/assets/optimized/eduardo-hero-512.webp.asset.json";
 
 export const SOCIAL_WHATSAPP = "https://api.whatsapp.com/send?phone=5534991157227";
 
@@ -109,7 +109,7 @@ export const socialClients: SocialClient[] = [
   {
     id: "eduardo-instagram", name: "Eduardo Rojas Tech", username: "@eduardorojastech",
     platform: "Instagram", profileUrl: "https://www.instagram.com/eduardorojastech/",
-    segment: "Tecnologia e serviços digitais", initials: "ER", profileImage: avatar,
+    segment: "Tecnologia e serviços digitais", initials: "ER", profileImage: socialAssetUrl(avatar.url),
     description: "Conteúdos educativos sobre programação, desenvolvimento web e inteligência artificial, junto à divulgação de serviços digitais.",
     formats: ["Posts", "Carrosséis", "Stories", "Conteúdo educativo"],
   },
@@ -144,7 +144,7 @@ export const socialClients: SocialClient[] = [
   {
     id: "eduardo-tiktok", name: "Eduardo Rojas Tech", username: "@eduardorojastech",
     platform: "TikTok", profileUrl: "https://www.tiktok.com/@eduardorojastech",
-    segment: "Tecnologia e ferramentas digitais", initials: "ER", profileImage: avatar,
+    segment: "Tecnologia e ferramentas digitais", initials: "ER", profileImage: socialAssetUrl(avatar.url),
     description: "Vídeos curtos sobre desenvolvimento web, ferramentas digitais e inteligência artificial, conectando tecnologia e criação de conteúdo.",
     formats: ["TikToks", "Tecnologia", "Inteligência artificial"],
   },

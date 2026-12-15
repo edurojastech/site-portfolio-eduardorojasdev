@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import MediaGallery from "@/components/social-media/MediaGallery";
 import InstagramContentGallery from "@/components/social-media/InstagramContentGallery";
 import { socialClients, socialPublications, instagramContentFor, SOCIAL_WHATSAPP, type SocialClient } from "@/data/social-media";
-import avatar from "@/assets/eduardo-avatar.webp";
-import smallAvatar from "@/assets/optimized/eduardo-avatar-256.webp.asset.json";
+import avatar from "@/assets/optimized/eduardo-hero-512.webp.asset.json";
+import smallAvatar from "@/assets/optimized/eduardo-hero-256.webp.asset.json";
 import { socialAssetUrl } from "@/lib/social-media-assets";
 
 const process = [
@@ -46,7 +46,7 @@ const SocialMedia = () => {
       <main className="relative z-10">
         <header className="max-w-6xl mx-auto px-6 pt-32 lg:pt-36 pb-12">
           <motion.div initial={false}>
-            <div className="flex items-center gap-3 mb-7"><img src={socialAssetUrl(smallAvatar.url)} srcSet={`${socialAssetUrl(smallAvatar.url)} 256w, ${avatar} 512w`} sizes="44px" alt="Eduardo Rojas" width={44} height={44} decoding="async" className="w-11 h-11 rounded-full object-cover ring-1 ring-primary/40" /><p className="text-sm font-medium">Eduardo Rojas Tech <span className="text-muted-foreground block">Conteúdo · Design · Audiovisual</span></p></div>
+            <div className="flex items-center gap-3 mb-7"><img src={socialAssetUrl(smallAvatar.url)} srcSet={`${socialAssetUrl(smallAvatar.url)} 256w, ${socialAssetUrl(avatar.url)} 512w`} sizes="44px" alt="Eduardo Rojas" width={44} height={44} decoding="async" className="w-11 h-11 rounded-full object-cover ring-1 ring-primary/40" /><p className="text-sm font-medium">Eduardo Rojas Tech <span className="text-muted-foreground block">Conteúdo · Design · Audiovisual</span></p></div>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">Social <span className="text-primary">Media</span></h1>
             <p className="text-xl sm:text-2xl mt-4 font-medium">Marcas reais. Conteúdo com identidade.</p>
             <p className="text-muted-foreground mt-4 leading-relaxed max-w-2xl">Criação de conteúdo para Instagram e TikTok, peças visuais e produção audiovisual com inteligência artificial. Do planejamento à presença digital da sua marca.</p>
