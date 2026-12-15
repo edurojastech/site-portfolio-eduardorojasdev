@@ -38,7 +38,7 @@ export const ROUTES: RouteSeo[] = [
   {
     path: "/pra-sabrina",
     title: "Se ainda existir um nós... | Para Sabrina",
-    image: "https://edu-glow-folio.lovable.app/sharing-pra-sabrina-capa.jpg",
+    image: `${SITE_URL}/sharing-pra-sabrina-capa.jpg`,
     imageAlt: "Se ainda existir um nós... Para Sabrina, de Eduardo, com uma fotografia dos dois juntos",
     imageWidth: 1200,
     imageHeight: 630,

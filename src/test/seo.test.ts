@@ -106,7 +106,7 @@ describe("configuração de SEO", () => {
 
   it("usa uma capa leve e horizontal com a foto enviada para compartilhar a dedicatória", () => {
     expect(getRouteSeo("/pra-sabrina")).toMatchObject({
-      image: "https://edu-glow-folio.lovable.app/sharing-pra-sabrina-capa.jpg",
+      image: `${SITE_URL}/sharing-pra-sabrina-capa.jpg`,
       imageWidth: 1200,
       imageHeight: 630,
     });
