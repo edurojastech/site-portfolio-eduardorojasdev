@@ -6,12 +6,13 @@ import Projects from "@/pages/Projects";
 import CV from "@/pages/CV";
 import SocialMedia from "@/pages/SocialMedia";
 import NotFound from "@/pages/NotFound";
+import PraSabrina from "@/pages/PraSabrina";
 import { getRouteSeo } from "@/lib/seo";
 
 const renderAt = (path: string) =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <AppShell pages={{ Projects, CV, SocialMedia, NotFound }} />
+      <AppShell pages={{ Projects, CV, SocialMedia, NotFound, Sabrina: PraSabrina }} />
     </MemoryRouter>,
   );
 
@@ -71,6 +72,14 @@ describe("renderização das rotas", () => {
     expect(screen.getByText(/Desenvolvedor Web/i)).toBeInTheDocument();
   });
 
+  it("/pra-sabrina abre a dedicatória completa sem WhatsApp comercial", () => {
+    renderAt("/pra-sabrina");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Se ainda existir um nós...");
+    expect(screen.getAllByRole("button", { name: /^Ampliar fotografia \d+ de 45:/ })).toHaveLength(45);
+    expect(screen.getByRole("button", { name: "Tocar música" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Falar com Eduardo Rojas no WhatsApp" })).not.toBeInTheDocument();
+  });
+
   it("rota inexistente renderiza o 404", () => {
     renderAt("/rota-que-nao-existe");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
@@ -91,6 +100,13 @@ describe("tags de head em runtime", () => {
       .querySelector('link[rel="canonical"]')
       ?.getAttribute("href");
     expect(canonical).toBe("https://dev.eduardorojas.com.br/projetos");
+  });
+
+  it("marca /pra-sabrina como noindex e nofollow", () => {
+    renderAt("/pra-sabrina");
+    expect(document.title).toBe(getRouteSeo("/pra-sabrina").title);
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://dev.eduardorojas.com.br/pra-sabrina");
   });
 
   it("marca o 404 como noindex", () => {

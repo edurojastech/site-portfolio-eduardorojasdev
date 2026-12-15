@@ -30,7 +30,7 @@ describe("configuração de SEO", () => {
   });
 
   it("registra Social Media exclusivamente na URL solicitada e preserva as rotas existentes", () => {
-    expect(ROUTES.map((route) => route.path).sort()).toEqual(["/", "/cv", "/projetos", "/sabrina", "/social-media"]);
+    expect(ROUTES.map((route) => route.path).sort()).toEqual(["/", "/cv", "/pra-sabrina", "/projetos", "/social-media"]);
     expect(canonicalUrl(getRouteSeo("/social-media"))).toBe("https://dev.eduardorojas.com.br/social-media");
     expect(getRouteSeo("/social-media/").path).toBe("/social-media");
     expect(getRouteSeo("/socialmedia")).toBe(NOT_FOUND_SEO);
@@ -99,12 +99,13 @@ describe("configuração de SEO", () => {
   });
 
   it("Sabrina pode ser acessada diretamente, mas não pode ser indexada ou seguir links", () => {
-    expect(getRouteSeo("/sabrina")).toMatchObject({ path: "/sabrina", noindex: true, nofollow: true });
-    expect(sitemap).not.toContain("/sabrina");
+    expect(getRouteSeo("/pra-sabrina")).toMatchObject({ path: "/pra-sabrina", noindex: true, nofollow: true });
+    expect(getRouteSeo("/pra-sabrina/")).toMatchObject({ path: "/pra-sabrina", noindex: true, nofollow: true });
+    expect(sitemap).not.toContain("/pra-sabrina");
   });
 
   it("usa a foto enviada como imagem de compartilhamento da página da Sabrina", () => {
-    expect(getRouteSeo("/sabrina")).toMatchObject({
+    expect(getRouteSeo("/pra-sabrina")).toMatchObject({
       image: `${SITE_URL}/sharing-pra-sabrina.jpg`,
       imageWidth: 1536,
       imageHeight: 2048,

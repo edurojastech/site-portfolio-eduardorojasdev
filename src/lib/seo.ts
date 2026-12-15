@@ -36,7 +36,7 @@ export interface RouteSeo {
 
 export const ROUTES: RouteSeo[] = [
   {
-    path: "/sabrina",
+    path: "/pra-sabrina",
     title: "Se ainda existir um nós... | Para Sabrina",
     image: `${SITE_URL}/sharing-pra-sabrina.jpg`,
     imageAlt: "Eduardo e Sabrina juntos em uma lanchonete com decoração retrô",

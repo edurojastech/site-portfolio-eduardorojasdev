@@ -4,10 +4,10 @@
 /figoarte/*
   X-Robots-Tag: noindex, nofollow
 
-/sabrina
+/pra-sabrina
   X-Robots-Tag: noindex, nofollow
 
-/sabrina/*
+/pra-sabrina/*
   X-Robots-Tag: noindex, nofollow
 
 # Assets com hash no nome — imutáveis.

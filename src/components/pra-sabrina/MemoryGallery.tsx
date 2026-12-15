@@ -69,7 +69,7 @@ const MemoryGallery = ({ photos, onOpen }: MemoryGalleryProps) => {
       <div>
         <div className="mb-7 flex items-center gap-3 text-love-wine">
           <Expand size={17} aria-hidden="true" />
-          <p className="text-xs uppercase tracking-[0.16em">Todas as 45 lembranças · toque para ampliar</p>
+          <p className="text-xs uppercase tracking-[0.16em]">Todas as 45 lembranças · toque para ampliar</p>
         </div>
         <div className="love-gallery">
           {photos.map((photo, index) => (

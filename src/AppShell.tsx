@@ -41,7 +41,7 @@ const AppShell = ({ pages = defaultPages }: { pages?: RoutePages }) => (
         <Route path="/projetos" element={<pages.Projects />} />
         <Route path="/cv" element={<pages.CV />} />
         <Route path="/social-media" element={<pages.SocialMedia />} />
-        <Route path="/sabrina" element={pages.Sabrina ? <pages.Sabrina /> : <pages.NotFound />} />
+        <Route path="/pra-sabrina" element={pages.Sabrina ? <pages.Sabrina /> : <pages.NotFound />} />
         {/* ADICIONE ROTAS CUSTOMIZADAS ACIMA DA ROTA CATCH-ALL "*"
             e registre-as também em src/lib/seo.ts e public/sitemap.xml */}
         <Route path="*" element={<pages.NotFound />} />
@@ -55,7 +55,7 @@ const AppShell = ({ pages = defaultPages }: { pages?: RoutePages }) => (
 const RouteChrome = () => {
   const { pathname } = useLocation();
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-  return normalizedPath === "/sabrina" ? null : <FloatingWhatsApp />;
+  return normalizedPath === "/pra-sabrina" ? null : <FloatingWhatsApp />;
 };
 
 export default AppShell;

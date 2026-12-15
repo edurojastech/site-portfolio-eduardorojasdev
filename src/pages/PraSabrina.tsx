@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Ear, Heart, MessageCircleMore, MessagesSquare, Play } from "lucide-react";
+import { ArrowDown, Ear, Heart, MessageCircleMore, MessagesSquare, Play } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import MemoryGallery from "@/components/pra-sabrina/MemoryGallery";
