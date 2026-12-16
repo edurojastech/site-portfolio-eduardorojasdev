@@ -16,6 +16,9 @@
 - [x] Verify project ordering, images and grid/carousel views; 19 tests passed, desktop/mobile checked and build OK.
 
 # Social Media
+- [ ] Atualizar os cinco clientes do Instagram com até seis Posts e seis Reels reais mais recentes por perfil, preservando links e capas originais.
+- [ ] Criar sincronização automática com armazenamento persistente e fallback para as publicações verificadas quando a consulta falhar.
+- [ ] Testar a sincronização, a leitura pública e as galerias em desktop e celular.
 - [x] Add a Posts/Reels switch only to Eduardo Rojas Tech's Instagram gallery; five Posts and one Reel reuse verified media and open original links directly. Desktop/mobile checks confirmed 3/2 columns, 4:5 and 9:16 ratios, hover zoom/overlay, no player or overflow, and the real Reel opened in a new tab.
 - [x] Add supplied orbital symbols subtly to home and curriculum sharing thumbnails only; Projects and Social Media unchanged, dimensions and 13 SEO tests verified.
 - [x] Replace striped sharing image with clean brand artwork and distinct thumbnails for home, projects, curriculum and Social Media; verified route-specific OG/Twitter images, JPEG delivery and 27 passing tests. Live shares require deployment.
