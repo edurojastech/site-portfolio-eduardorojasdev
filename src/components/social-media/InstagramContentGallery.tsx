@@ -79,6 +79,11 @@ export default function InstagramContentGallery({ items, label = "Eduardo Rojas 
                   decoding="async"
                   sizes="(min-width: 1024px) 30vw, 50vw"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  onError={(event) => {
+                    if (!item.fallbackImage) return;
+                    const fallback = new URL(socialAssetUrl(item.fallbackImage), window.location.href).href;
+                    if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                  }}
                 />
                 <span
                   aria-hidden="true"

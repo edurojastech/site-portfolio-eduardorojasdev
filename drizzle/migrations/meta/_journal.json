@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797455416694,
+      "tag": "0000_create_instagram_portfolio_cache",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797455445580,
+      "tag": "0001_secure_instagram_cover_access",
+      "breakpoints": true
+    }
+  ]
 }

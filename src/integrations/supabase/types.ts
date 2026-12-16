@@ -14,7 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      instagram_publications: {
+        Row: {
+          client_id: string
+          id: string
+          image_url: string
+          instagram_url: string
+          kind: string
+          published_at: string | null
+          shortcode: string
+          synced_at: string
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          id?: string
+          image_url: string
+          instagram_url: string
+          kind: string
+          published_at?: string | null
+          shortcode: string
+          synced_at?: string
+          title?: string | null
+        }
+        Update: {
+          client_id?: string
+          id?: string
+          image_url?: string
+          instagram_url?: string
+          kind?: string
+          published_at?: string | null
+          shortcode?: string
+          synced_at?: string
+          title?: string | null
+        }
+        Relationships: []
+      }
+      instagram_sync_status: {
+        Row: {
+          client_id: string
+          last_attempt_at: string | null
+          last_error: string | null
+          last_success_at: string | null
+          publications_found: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          last_attempt_at?: string | null
+          last_error?: string | null
+          last_success_at?: string | null
+          publications_found?: number
+        }
+        Update: {
+          client_id?: string
+          last_attempt_at?: string | null
+          last_error?: string | null
+          last_success_at?: string | null
+          publications_found?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

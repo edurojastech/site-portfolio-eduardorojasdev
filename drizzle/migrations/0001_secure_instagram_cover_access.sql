@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Leitura pública das capas do portfólio" ON storage.objects;

@@ -16,6 +16,20 @@ describe("galeria de Instagram de Eduardo Rojas Tech", () => {
     expect(container.querySelector("video, iframe")).not.toBeInTheDocument();
   });
 
+  it("recupera a capa verificada quando a imagem sincronizada expira", () => {
+    render(<InstagramContentGallery items={[{
+      id: "remote-post",
+      type: "post",
+      image: "https://images.example/expired.jpg",
+      fallbackImage: "/verified-cover.jpg",
+      instagramUrl: "https://www.instagram.com/p/REAL1/",
+    }]} />);
+
+    const image = screen.getByRole("img");
+    fireEvent.error(image);
+    expect(image).toHaveAttribute("src", new URL("/verified-cover.jpg", window.location.href).href);
+  });
+
   it("alterna para os Reels cadastrados e abre o vídeo original em nova aba", async () => {
     const { container } = render(<InstagramContentGallery items={eduardoInstagramContent} />);
     fireEvent.click(screen.getByRole("radio", { name: "Reels" }));

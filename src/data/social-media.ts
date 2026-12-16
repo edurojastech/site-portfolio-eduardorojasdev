@@ -862,12 +862,19 @@ export interface InstagramPortfolioItem {
   image: string;
   instagramUrl: string;
   title?: string;
+  publishedAt?: string | null;
+  fallbackImage?: string;
 }
 
 // Canonical Instagram links (/p/ID/ or /reel/ID/) open reliably on web and in the app.
 export function canonicalInstagramUrl(url: string) {
   const match = url.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/);
   return match ? `https://www.instagram.com/${match[1]}/${match[2]}/` : url;
+}
+
+function verifiedPublicationDate(description?: string) {
+  const match = description?.match(/em (\d{2})\/(\d{2})\/(\d{4})/);
+  return match ? `${match[3]}-${match[2]}-${match[1]}T00:00:00Z` : undefined;
 }
 
 // Static posts and carousels share the Posts view; Reels keep their own view.
@@ -880,6 +887,7 @@ export function instagramContentFor(clientId: string): InstagramPortfolioItem[] 
       image: item.thumbnail,
       instagramUrl: canonicalInstagramUrl(item.originalUrl!),
       title: item.description,
+      publishedAt: verifiedPublicationDate(item.description),
     }));
 }
 
