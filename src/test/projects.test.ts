@@ -2,11 +2,8 @@ import { describe, expect, it } from "vitest";
 import { projects } from "@/data/projects";
 
 describe("Recent portfolio projects", () => {
-  it("places the two supplied projects before the previous projects", () => {
-    expect(projects.slice(0, 3).map((project) => project.live)).toEqual([
-      "https://portal-do-convidado.decodingp.com/",
-      "https://decoding-assessment-ia.replit.app/admin/login",
-      "https://atendimento-com-ia.netlify.app/",
-    ]);
+  it("starts with Atende IA and keeps the Decoding projects out", () => {
+    expect(projects[0].live).toBe("https://atendimento-com-ia.netlify.app/");
+    expect(projects.some((project) => /decoding/i.test(project.title + project.live))).toBe(false);
   });
 });
