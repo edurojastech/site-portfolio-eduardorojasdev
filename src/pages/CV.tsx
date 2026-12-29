@@ -40,7 +40,7 @@ const CV = () => (
           Desenvolvedor Web · Uberlândia, MG
         </p>
         <p className="text-muted-foreground mt-4 max-w-2xl">
-          Mais de 6 anos de experiência no desenvolvimento de aplicações, sites,
+          Mais de 7 anos de experiência no desenvolvimento de aplicações, sites,
           landing pages e soluções web, com foco em performance, acessibilidade,
           SEO e integração com APIs.
         </p>

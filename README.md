@@ -119,7 +119,7 @@ https://www.linkedin.com/in/edurojastech/
 
 ## 👨‍💻 Sobre mim
 
-Sou **Front-End Developer** com mais de 6 anos de experiência no desenvolvimento de aplicações, sites, landing pages e soluções web.
+Sou **Front-End Developer** com mais de 7 anos de experiência no desenvolvimento de aplicações, sites, landing pages e soluções web.
 
 Tenho experiência principalmente com:
 

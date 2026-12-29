@@ -60,7 +60,7 @@ export const ROUTES: RouteSeo[] = [
     image: OG_IMAGE,
     imageAlt: "Eduardo Rojas — Desenvolvedor Web, IA e Automações",
     description:
-      "Desenvolvedor Web com mais de 6 anos criando aplicações web, SaaS e landing pages de alta performance. Desenvolvimento com React, Next.js, Vue e Nuxt, além de soluções com IA e automações.",
+      "Desenvolvedor Web com mais de 7 anos criando aplicações web, SaaS e landing pages de alta performance. Desenvolvimento com React, Next.js, Vue e Nuxt, além de soluções com IA e automações.",
     keywords:
       "Eduardo Rojas, desenvolvedor web, desenvolvedor React, desenvolvedor Next.js, desenvolvedor Vue, desenvolvedor Nuxt, desenvolvimento web, desenvolvimento de aplicações web, aplicações web, sistemas web, SaaS, landing pages, desenvolvimento de sites, soluções com IA, inteligência artificial, automação com IA, automação de atendimento, automação WhatsApp, integração WhatsApp, TypeScript, JavaScript, Tailwind CSS, SEO, performance web, Core Web Vitals, aplicações SPA, SPA, SSR, APIs REST, GraphQL",
     ogType: "profile",
@@ -79,7 +79,7 @@ export const ROUTES: RouteSeo[] = [
     image: `${SITE_URL}/sharing-curriculum.jpg`,
     imageAlt: "Currículo Eduardo Rojas — experiência, tecnologias e formação",
     description:
-      "Currículo de Eduardo Rojas, desenvolvedor web com mais de 6 anos de experiência em React, Next.js, Vue, TypeScript, Node.js e Tailwind CSS.",
+      "Currículo de Eduardo Rojas, desenvolvedor web com mais de 7 anos de experiência em React, Next.js, Vue, TypeScript, Node.js e Tailwind CSS.",
   },
 ];
 

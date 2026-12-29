@@ -83,7 +83,7 @@ const experiences = [
 ];
 
 const highlights = [
-  "+6 anos de experiência",
+  "+7 anos de experiência",
   "SaaS · White Label · Bets",
   "Vue/Nuxt & React/Next",
   "REST · GraphQL · KYC · SCORM",
@@ -143,7 +143,7 @@ const ExperienceSection = () => {
             Experiência <span className="text-gradient">profissional</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Mais de 6 anos construindo plataformas SaaS, White Label, Bets, dashboards
+            Mais de 7 anos construindo plataformas SaaS, White Label, Bets, dashboards
             e sistemas para empresas de diferentes segmentos.
           </p>
         </motion.div>
