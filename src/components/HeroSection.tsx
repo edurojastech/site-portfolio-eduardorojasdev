@@ -50,9 +50,9 @@ const HeroSection = () => (
         initial={false}
         className="hero-description text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
       >
-        Mais de 7 anos criando sites, landing pages e aplicações web
-        performáticas e acessíveis em React, Next.js e Vue — para empresas em
-        Uberlândia e todo o Brasil.
+        Transformo ideias em experiências digitais. Desenvolvo sites, landing pages e
+        plataformas web modernas, rápidas e otimizadas para gerar resultados. Mais de
+        7 anos de experiência no mercado de Tecnologia
       </motion.p>
 
       <motion.div
