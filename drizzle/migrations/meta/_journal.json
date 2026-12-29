@@ -15,6 +15,13 @@
       "when": 1797455445580,
       "tag": "0001_secure_instagram_cover_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798561234391,
+      "tag": "0002_restrict_instagram_portfolio_public_read",
+      "breakpoints": true
     }
   ]
 }
